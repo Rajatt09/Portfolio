@@ -16,7 +16,7 @@ export const Navbar = () => {
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
     { name: "Contact", href: "#contact" },
-    { name: "Resume", href: "/resume/Rajat_Bhati.pdf", download: true },
+    { name: "Resume", href: `${process.env.NEXT_PUBLIC_RESUME}`, download: true },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -64,10 +64,10 @@ export const Navbar = () => {
         <div className="flex items-center gap-1 rounded-full p-2 bg-black/50 backdrop-blur-md border border-white/10 shadow-2xl">
            {links.map((link) => (
             link.download ? (
-            <a key={link.name} href={link.href} download className="relative px-5 py-2 text-sm font-medium text-neutral-400 hover:text-white transition-colors rounded-full group overflow-hidden" >
+            <Link key={link.name} href={link.href} target="_blank" className="relative px-5 py-2 text-sm font-medium text-neutral-400 hover:text-white transition-colors rounded-full group overflow-hidden" >
              <span className="relative z-10">{link.name}</span>
         <div className="absolute inset-0 bg-white/10 rounded-full opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all duration-300" />
-             </a>
+             </Link>
           )
             : (<Link
               key={link.name}
@@ -126,14 +126,14 @@ export const Navbar = () => {
     transition={{ delay: 0.1 + i * 0.1 }}
   >
     {link.download ? (
-      <a
+      <Link
         href={link.href}
-        download
+        target="_blank"
         className="text-4xl font-display font-bold text-neutral-400 hover:text-white transition-colors tracking-tight"
         onClick={() => setIsOpen(false)}
       >
         {link.name}
-      </a>
+      </Link>
     ) : (
       <Link
         href={link.href}

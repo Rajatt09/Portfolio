@@ -2,6 +2,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
 
 export const About = () => {
@@ -87,11 +88,11 @@ export const About = () => {
                  </div>
                 
                 <div className="mt-12">
-                   <a href="/resume/Rajat_Bhati.pdf" download="Rajat Bhati-Resume.pdf" className="group w-fit relative px-8 py-4 bg-black text-white rounded-full overflow-hidden flex items-center gap-2 hover:pr-6 transition-all">
+                   <Link href={`${process.env.NEXT_PUBLIC_RESUME}`} target="_blank" className="group w-fit relative px-8 py-4 bg-black text-white rounded-full overflow-hidden flex items-center gap-2 hover:pr-6 transition-all">
                        <span className="relative z-10 font-bold tracking-wide">My Resume</span>
                        <ArrowUpRight className="relative z-10 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                        <div className="absolute inset-0 bg-amber-600 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
-                   </a>
+                   </Link>
                 </div>
             </motion.div>
         </div>
@@ -127,7 +128,7 @@ export const About = () => {
              <div className="md:h-[50%] p-8 md:p-12 flex flex-col justify-center">
                  <h3 className="text-2xl font-bold font-display mb-6 text-white">2025 WRAP</h3>
                  <p className="text-neutral-400 leading-relaxed mb-6">
-                   A year spent strengthening data structures, algorithms, and core programming fundamentals while building full-stack web applications. From backend logic and databases to real-time systems and modern web interfaces, the focus has been on efficiency, scalability, and clean execution.But the goal remained same:
+                   A year spent strengthening data structure & algorithms and core programming fundamentals while building full-stack web applications. From backend logic and databases to real-time systems and modern web interfaces, the focus has been on efficiency, scalability, and clean execution. But the goal remained same:
                  </p>
                  <ul className="space-y-4 font-mono text-sm text-neutral-300">
                      <li className="flex items-center gap-3">

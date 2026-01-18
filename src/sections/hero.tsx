@@ -163,7 +163,12 @@ export const Hero = () => {
              className="w-full h-full p-2 md:p-3 bg-white shadow-2xl hover:scale-105 hover:rotate-[-2deg] transition-transform duration-500 will-change-transform group"
            >
                <div className="relative w-full h-full bg-black overflow-hidden group">
-                       <div className="transition-opacity" > </div>
+                       <Image 
+                          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop" 
+                          alt="Code logic" 
+                          fill 
+                          className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" 
+                       />
                </div>
            </motion.div>
       </motion.div>

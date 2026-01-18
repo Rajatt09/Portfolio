@@ -16,7 +16,7 @@ const PROJECTS = [
     live: "https://youtu.be/RXvFeirEVfc?feature=shared"
   },
   {
-    title: "Bol-Hindi",
+    title: "Bol-Hind",
     category: "Chrome Extension",
     description: "Voice-controlled Chrome browsing in Indian languages using AI4Bharat and Speech APIs.",
     tags: ["Typescript", "AI4Bharat Translation Models", "WebSockets", "Web Audio Api"],
@@ -28,13 +28,13 @@ const PROJECTS = [
     title: "BusBook", 
     category: "E-commerce",
     description: "Features real-time seat holding, secure booking, live updates via WebSockets, and email/PDF ticket confirmations.",
-    tags: ["PostgreSQL (Supabase)", "Redis", "Docker", "React.js", "SendGrid (PDF Invoice)"],
+    tags: ["PostgreSQL (Supabase)", "Redis", "Docker", "React.js", "SendGrid"],
     image: "/projects/busbook.png",
     github: "https://github.com/Rajatt09/Bus-Ticket-Booking",
     live: "https://busbook-2lag.onrender.com/"
   },
   {
-    title: "JSCOP 7.0",
+    title: "JSCOP",
     category: "Event Website",
     description: "This website is designed to communicate all details of jiit optica chapter annual flagship event-JSCOP 7.0.",
     tags: ["React.js", "Three.js", "Framer Motion"],
@@ -58,20 +58,42 @@ const ProjectCard = ({ project }: { project: typeof PROJECTS[0] }) => {
                 <span className="text-amber-500 font-mono text-xs tracking-widest uppercase mb-4 block">
                     {project.category}
                 </span>
-                <div className="flex justify-between items-end gap-4">
-                    <div>
+                <div className="flex justify-between items-start md:items-end gap-4 relative z-20">
+                    <div className="max-w-[70%] md:max-w-full">
                          <h3 className="text-4xl md:text-6xl font-display font-bold text-white mb-4">
                             {project.title}
                          </h3>
-                         <p className="text-neutral-300 max-w-md mb-6 line-clamp-2">
+                         <p className="text-neutral-300 max-w-md mb-6 line-clamp-2 md:line-clamp-2 text-sm md:text-base">
                              {project.description}
                          </p>
-                         <div className="flex gap-2">
+                         
+                         {/* Desktop Tags */}
+                         <div className="hidden md:flex gap-2">
                              {project.tags.map(tag => (
                                  <span key={tag} className="px-3 py-1 bg-white/10 rounded-full text-xs text-white/90 backdrop-blur-md">
                                      {tag}
                                  </span>
                              ))}
+                         </div>
+
+                         {/* Mobile Marquee Tags */}
+                         <div className="md:hidden w-[60vw] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
+                            <motion.div 
+                                className="flex gap-2 w-max"
+                                animate={{ x: [0, -100] }}
+                                transition={{ 
+                                    duration: 10, 
+                                    repeat: Infinity, 
+                                    ease: "linear",
+                                    repeatType: "loop"
+                                }}
+                            >
+                                {[...project.tags, ...project.tags, ...project.tags].map((tag, i) => (
+                                    <span key={`${tag}-${i}`} className="px-2 py-1 bg-white/10 rounded-full text-[10px] text-white/90 backdrop-blur-md whitespace-nowrap">
+                                        {tag}
+                                    </span>
+                                ))}
+                            </motion.div>
                          </div>
                     </div>
                     
